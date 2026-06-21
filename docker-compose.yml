@@ -1,0 +1,21 @@
+services:
+
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+      - mongo
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: api_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+  mongo:
+    image: mongo:8
+    ports:
+      - "27017:27017"
